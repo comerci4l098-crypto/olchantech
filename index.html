@@ -3,23 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Olchan tech — Native Android Studio</title>
-  <meta name="description" content="Olchan tech — Aplicativos Android nativos criados para resolver problemas reais com design limpo e alta performance." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Olchan Tech</title>
+  <link rel="icon" type="image/png" href="ot-logo.png" />
   <style>
     :root {
-      --bg-primary: #09090B;
-      --bg-surface: #121215;
-      --bg-surface-hover: #18181C;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.22);
-      --text-primary: #FAFAFA;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
-      --accent-white: #FFFFFF;
-      --accent-white-hover: #E4E4E7;
+      --bg: #070707;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: #262626;
+      --border-strong: #3a3a3a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --dim: #737373;
+      --white: #ffffff;
+      --black: #070707;
     }
 
     * {
@@ -30,521 +27,358 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background:
-        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.07) 0%, rgba(9, 9, 11, 0) 55%),
-        var(--bg-primary);
-      min-height: 100vh;
-      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
-    /* HEADER */
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(9, 9, 11, 0.8);
-      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+      background: rgba(7, 7, 7, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
-      height: 72px;
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 68px;
       gap: 16px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
       font-weight: 600;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
+      letter-spacing: 0.02em;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
       border-radius: 8px;
-      background: linear-gradient(135deg, #FFFFFF 0%, #71717A 100%);
-      display: grid;
-      place-items: center;
-      color: #09090B;
-      font-weight: 700;
-      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
     }
 
-    .nav-actions {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 400;
-      transition: color 0.2s ease;
+      gap: 18px;
     }
 
     .nav-links a:hover {
-      color: var(--text-primary);
+      color: var(--white);
     }
 
-    /* LANGUAGE TOGGLE */
     .lang-switch {
       display: inline-flex;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 3px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface);
     }
 
     .lang-btn {
+      border: 0;
       background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      font-family: inherit;
+      color: var(--muted);
+      padding: 5px 10px;
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .lang-btn.active {
-      background: var(--accent-white);
-      color: #09090B;
+      background: var(--white);
+      color: var(--black);
     }
 
-    /* HERO */
+    /* Hero */
     .hero {
-      padding: 96px 0 80px;
-      text-align: center;
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      margin-bottom: 24px;
-    }
-
-    .hero-badge .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #FAFAFA;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
-      max-width: 780px;
-      margin: 0 auto 20px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #A1A1AA 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      max-width: 600px;
-      margin: 0 auto 36px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-white);
-      color: #09090B;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 13px 26px;
-      border-radius: 10px;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-white-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 13px 26px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-strong);
-    }
-
-    /* SECTION HEADERS */
-    .section {
-      padding: 64px 0;
-    }
-
-    .section-header {
-      margin-bottom: 40px;
-    }
-
-    .section-label {
+    .badge {
+      display: inline-block;
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-    }
-
-    /* FEATURED APP SHOWCASE */
-    .app-showcase {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-      transition: border-color 0.25s ease;
-    }
-
-    .app-showcase:hover {
-      border-color: var(--border-strong);
-    }
-
-    .app-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 11px;
+      border-radius: 999px;
       margin-bottom: 20px;
     }
 
-    .app-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #27272A, #121215);
-      border: 1px solid var(--border-strong);
+    .hero-grid {
       display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    .app-icon svg {
-      width: 28px;
-      height: 28px;
-      stroke: #FAFAFA;
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      color: var(--white);
     }
 
-    .app-meta h3 {
-      font-size: 1.55rem;
-      font-weight: 700;
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #e5e5e5;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .hero-card img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 1.45rem;
       letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--white);
     }
 
-    .app-status {
-      display: inline-block;
-      margin-top: 4px;
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .app-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .app-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .tag {
       font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      padding: 2px 10px;
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
     .app-desc {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 540px;
     }
 
-    .feature-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .feature-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      color: var(--text-primary);
-      font-size: 0.93rem;
-    }
-
-    .feature-list li span.check {
-      color: #FAFAFA;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    /* PHONE MOCKUP */
-    .phone-frame {
-      width: 100%;
-      max-width: 270px;
-      margin: 0 auto;
-      background: #09090B;
-      border: 2px solid #27272A;
-      border-radius: 32px;
-      padding: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    .phone-notch {
-      width: 72px;
-      height: 6px;
-      background: #27272A;
-      border-radius: 999px;
-      margin: 2px auto 16px;
-    }
-
-    .phone-screen {
-      background: #121215;
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 18px 14px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .mock-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .mock-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #FAFAFA;
-    }
-
-    .mock-pill {
-      font-size: 0.65rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #27272A;
-      color: #D4D4D8;
-    }
-
-    .mock-card {
-      background: #18181C;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .mock-card-label {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .mock-card-value {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .mock-bar-group {
-      display: grid;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .mock-bar {
-      height: 6px;
-      border-radius: 999px;
-      background: #27272A;
-      overflow: hidden;
-    }
-
-    .mock-bar > div {
-      height: 100%;
-      background: #FAFAFA;
-      border-radius: 999px;
-    }
-
-    /* PILLARS / ABOUT */
-    .pillars-grid {
+    .contact-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 14px;
     }
 
-    .pillar-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 28px;
-      transition: border-color 0.2s ease;
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
     }
 
-    .pillar-card:hover {
-      border-color: var(--border-strong);
+    .contact-label {
+      font-size: 0.78rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
     }
 
-    .pillar-num {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      display: block;
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--white);
+      word-break: break-word;
     }
 
-    .pillar-card h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text-primary);
+    .contact-box a:hover {
+      text-decoration: underline;
     }
 
-    .pillar-card p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
-    /* FOOTER */
     footer {
-      margin-top: 48px;
-      border-top: 1px solid var(--border-subtle);
-      padding: 36px 0;
-    }
-
-    .footer-inner {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--dim);
+      font-size: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      color: var(--text-muted);
-      font-size: 0.86rem;
+      gap: 12px;
     }
 
-    .footer-links {
-      display: flex;
-      gap: 20px;
-    }
-
-    .footer-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--text-primary);
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 860px) {
-      .app-showcase {
-        grid-template-columns: 1fr;
-        padding: 28px;
-      }
-
-      .pillars-grid {
+    @media (max-width: 760px) {
+      .hero-grid {
         grid-template-columns: 1fr;
       }
-    }
 
-    @media (max-width: 600px) {
+      .app-card {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
       .nav-links {
         display: none;
-      }
-
-      .hero {
-        padding: 72px 0 56px;
       }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="container nav-inner">
+    <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-mark">OT</span>
-        <span>Olchan tech</span>
+        <img src="ot-logo.png" alt="Olchan Tech" />
+        <span>Olchan Tech</span>
       </a>
 
-      <div class="nav-actions">
+      <div class="nav-right">
         <nav class="nav-links">
-          <a href="#apps" data-i18n="nav_apps">Aplicativos</a>
-          <a href="#about" data-i18n="nav_about">Sobre</a>
-          <a href="#contact" data-i18n="nav_contact">Contato</a>
+          <a href="#apps" data-i18n="nav_apps">Apps</a>
+          <a href="#contato" data-i18n="nav_contact">Contato</a>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Language switcher">
+        <div class="lang-switch" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="pt">PT</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
@@ -553,252 +387,164 @@
   </header>
 
   <main>
-    <!-- HERO -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          <span data-i18n="hero_badge">Estúdio de Aplicativos Android Nativos</span>
+      <div class="container hero-grid">
+        <div>
+          <span class="badge" data-i18n="hero_badge">Aplicativos Android • Olchan Tech</span>
+          <h1 data-i18n="hero_title">Aplicativos Android feitos para resolver problemas reais.</h1>
+          <p data-i18n="hero_desc">
+            Desenvolvemos soluções práticas e diretas ao ponto para o dia a dia profissional, começando pelo App.Refrigerista.
+          </p>
+          <div class="actions">
+            <a href="#apps" class="btn btn-primary" data-i18n="cta_apps">Ver aplicativos</a>
+            <a href="#contato" class="btn btn-secondary" data-i18n="cta_contact">Falar conosco</a>
+          </div>
         </div>
 
-        <h1 data-i18n="hero_title">Software feito para resolver problemas reais no dia a dia.</h1>
-
-        <p data-i18n="hero_subtitle">
-          A Olchan tech projeta e desenvolve aplicativos Android rápidos, objetivos e confiáveis para profissionais e usuários exigentes.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#apps" class="btn-primary" data-i18n="hero_cta_primary">Conhecer aplicativos</a>
-          <a href="#about" class="btn-secondary" data-i18n="hero_cta_secondary">Nossa filosofia</a>
+        <div class="hero-card">
+          <img src="ot-logo.png" alt="Monograma Olchan Tech" />
+          <strong data-i18n="card_label">Identidade Oficial</strong>
+          <span data-i18n="card_sub">Soluções Android práticas e objetivas</span>
         </div>
       </div>
     </section>
 
-    <!-- VITRINE DE APPS -->
-    <section id="apps" class="section">
+    <section id="apps">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label" data-i18n="apps_label">Portfólio</span>
-          <h2 class="section-title" data-i18n="apps_title">Aplicativos em destaque</h2>
+        <div class="section-head">
+          <h2 data-i18n="apps_title">Aplicativos</h2>
+          <p data-i18n="apps_sub">Ferramentas pensadas para facilitar a rotina de quem trabalha na prática.</p>
         </div>
 
-        <!-- CARD DO APP.REFRIGERISTA -->
-        <article class="app-showcase">
-          <div>
-            <div class="app-header">
-              <div class="app-icon" aria-hidden="true">
-                <!-- Ícone minimalista de climatização/engenharia -->
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="2" x2="12" y2="22"></line>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-                  <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
-                </svg>
-              </div>
-              <div class="app-meta">
-                <h3>App.Refrigerista</h3>
-                <span class="app-status" data-i18n="app1_status">Android • Climatização & HVAC</span>
-              </div>
-            </div>
+        <div class="app-card">
+          <img src="refrigerista-icon.png" alt="Ícone App.Refrigerista" class="app-icon" />
 
-            <p class="app-desc" data-i18n="app1_desc">
-              Ferramenta completa de campo para técnicos de refrigeração e climatização organizarem atendimentos, laudos técnicos, PMOC, orçamentos e histórico de equipamentos diretamente no celular.
+          <div>
+            <div class="app-meta">
+              <span class="app-title">App.Refrigerista</span>
+              <span class="tag" data-i18n="app_tag">Refrigeração e Climatização</span>
+            </div>
+            <p class="app-desc" data-i18n="app_desc">
+              Aplicativo Android voltado para técnicos e profissionais de refrigeração organizarem serviços, informações e atendimentos no dia a dia.
             </p>
-
-            <ul class="feature-list">
-              <li>
-                <span class="check">—</span>
-                <span data-i18n="app1_feat1">Laudos técnicos residenciais, comerciais e planos PMOC estruturados</span>
-              </li>
-              <li>
-                <span class="check">—</span>
-                <span data-i18n="app1_feat2">Orçamentos profissionais com registro fotográfico e assinatura digital</span>
-              </li>
-              <li>
-                <span class="check">—</span>
-                <span data-i18n="app1_feat3">Controle de equipamentos por TAG, BTU e lembretes de manutenção</span>
-              </li>
-              <li>
-                <span class="check">—</span>
-                <span data-i18n="app1_feat4">Funcionamento rápido e preparado para rotina de campo</span>
-              </li>
-            </ul>
-
-            <a href="#contact" class="btn-primary" data-i18n="app1_cta">Em breve na Google Play</a>
           </div>
 
-          <!-- MOCKUP VISUAL DO APP -->
           <div>
-            <div class="phone-frame" aria-hidden="true">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <div class="mock-topbar">
-                  <span class="mock-title">App.Refrigerista</span>
-                  <span class="mock-pill">PMOC / OS</span>
-                </div>
-
-                <div class="mock-card">
-                  <div class="mock-card-label" data-i18n="mock_label1">Equipamento • TAG-04</div>
-                  <div class="mock-card-value">Split Inverter 18.000 BTU</div>
-                  <div class="mock-bar-group">
-                    <div class="mock-bar"><div style="width: 85%;"></div></div>
-                  </div>
-                </div>
-
-                <div class="mock-card">
-                  <div class="mock-card-label" data-i18n="mock_label2">Documentação</div>
-                  <div class="mock-card-value" data-i18n="mock_val2">Laudo Técnico & Orçamento</div>
-                </div>
-
-                <div class="mock-card">
-                  <div class="mock-card-label" data-i18n="mock_label3">Próxima Manutenção</div>
-                  <div class="mock-card-value" data-i18n="mock_val3">Preventiva Agendada</div>
-                </div>
-              </div>
-            </div>
+            <!-- Quando o link oficial da Google Play sair, substitua "#" pela URL da loja -->
+            <a href="#contato" class="btn btn-secondary" data-i18n="app_btn">Em breve na Google Play</a>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- SOBRE / PILARES -->
-    <section id="about" class="section">
+    <section id="contato">
       <div class="container">
-        <div class="section-header">
-          <span class="section-label" data-i18n="about_label">Olchan tech</span>
-          <h2 class="section-title" data-i18n="about_title">Como construímos nossos produtos</h2>
+        <div class="section-head">
+          <h2 data-i18n="contact_title">Canais oficiais</h2>
+          <p data-i18n="contact_sub">Fale com a Olchan Tech ou acompanhe as novidades no Instagram.</p>
         </div>
 
-        <div class="pillars-grid">
-          <div class="pillar-card">
-            <span class="pillar-num">01</span>
-            <h3 data-i18n="pillar1_title">Utilidade Prática</h3>
-            <p data-i18n="pillar1_desc">
-              Cada aplicativo nasce de uma necessidade real, eliminando etapas desnecessárias para entregar resultado imediato.
-            </p>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div class="contact-label">Instagram</div>
+            <div class="contact-value">
+              <a href="https://www.instagram.com/olchan.tech" target="_blank" rel="noopener noreferrer">@olchan.tech</a>
+            </div>
           </div>
 
-          <div class="pillar-card">
-            <span class="pillar-num">02</span>
-            <h3 data-i18n="pillar2_title">Engenharia Nativa</h3>
-            <p data-i18n="pillar2_desc">
-              Desenvolvimento focado no ecossistema Android moderno, priorizando fluidez, estabilidade e baixo consumo de recursos.
-            </p>
+          <div class="contact-box">
+            <div class="contact-label" data-i18n="label_phone">Telefone / WhatsApp</div>
+            <div class="contact-value">
+              <a href="https://wa.me/5592981497591" target="_blank" rel="noopener noreferrer">(92) 98149-7591</a>
+            </div>
           </div>
 
-          <div class="pillar-card">
-            <span class="pillar-num">03</span>
-            <h3 data-i18n="pillar3_title">Design Sem Ruído</h3>
-            <p data-i18n="pillar3_desc">
-              Interfaces limpas, legíveis e diretas ao ponto, pensadas para uso intenso sem distrações visuais.
-            </p>
+          <div class="contact-box">
+            <div class="contact-label" data-i18n="label_email">E-mail</div>
+            <div class="contact-value">
+              <a href="mailto:comerci4l098@gmail.com">comerci4l098@gmail.com</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="container footer-inner">
-      <div>
-        <strong>Olchan tech</strong> — <span data-i18n="footer_rights">Todos os direitos reservados.</span>
-      </div>
-      <div class="footer-links">
-        <a href="mailto:contato@olchantech.com">contato@olchantech.com</a>
-      </div>
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Olchan Tech</span>
+      <span data-i18n="footer_note">Todos os direitos reservados</span>
     </div>
   </footer>
 
   <script>
     const translations = {
       pt: {
-        nav_apps: "Aplicativos",
-        nav_about: "Sobre",
+        nav_apps: "Apps",
         nav_contact: "Contato",
-        hero_badge: "Estúdio de Aplicativos Android Nativos",
-        hero_title: "Software feito para resolver problemas reais no dia a dia.",
-        hero_subtitle: "A Olchan tech projeta e desenvolve aplicativos Android rápidos, objetivos e confiáveis para profissionais e usuários exigentes.",
-        hero_cta_primary: "Conhecer aplicativos",
-        hero_cta_secondary: "Nossa filosofia",
-        apps_label: "Portfólio",
-        apps_title: "Aplicativos em destaque",
-        app1_status: "Android • Climatização & HVAC",
-        app1_desc: "Ferramenta completa de campo para técnicos de refrigeração e climatização organizarem atendimentos, laudos técnicos, PMOC, orçamentos e histórico de equipamentos diretamente no celular.",
-        app1_feat1: "Laudos técnicos residenciais, comerciais e planos PMOC estruturados",
-        app1_feat2: "Orçamentos profissionais com registro fotográfico e assinatura digital",
-        app1_feat3: "Controle de equipamentos por TAG, BTU e lembretes de manutenção",
-        app1_feat4: "Funcionamento rápido e preparado para rotina de campo",
-        app1_cta: "Em breve na Google Play",
-        mock_label1: "Equipamento • TAG-04",
-        mock_label2: "Documentação",
-        mock_val2: "Laudo Técnico & Orçamento",
-        mock_label3: "Próxima Manutenção",
-        mock_val3: "Preventiva Agendada",
-        about_label: "Olchan tech",
-        about_title: "Como construímos nossos produtos",
-        pillar1_title: "Utilidade Prática",
-        pillar1_desc: "Cada aplicativo nasce de uma necessidade real, eliminando etapas desnecessárias para entregar resultado imediato.",
-        pillar2_title: "Engenharia Nativa",
-        pillar2_desc: "Desenvolvimento focado no ecossistema Android moderno, priorizando fluidez, estabilidade e baixo consumo de recursos.",
-        pillar3_title: "Design Sem Ruído",
-        pillar3_desc: "Interfaces limpas, legíveis e diretas ao ponto, pensadas para uso intenso sem distrações visuais.",
-        footer_rights: "Todos os direitos reservados."
+        hero_badge: "Aplicativos Android • Olchan Tech",
+        hero_title: "Aplicativos Android feitos para resolver problemas reais.",
+        hero_desc: "Desenvolvemos soluções práticas e diretas ao ponto para o dia a dia profissional, começando pelo App.Refrigerista.",
+        cta_apps: "Ver aplicativos",
+        cta_contact: "Falar conosco",
+        card_label: "Identidade Oficial",
+        card_sub: "Soluções Android práticas e objetivas",
+        apps_title: "Aplicativos",
+        apps_sub: "Ferramentas pensadas para facilitar a rotina de quem trabalha na prática.",
+        app_tag: "Refrigeração e Climatização",
+        app_desc: "Aplicativo Android voltado para técnicos e profissionais de refrigeração organizarem serviços, informações e atendimentos no dia a dia.",
+        app_btn: "Em breve na Google Play",
+        contact_title: "Canais oficiais",
+        contact_sub: "Fale com a Olchan Tech ou acompanhe as novidades no Instagram.",
+        label_phone: "Telefone / WhatsApp",
+        label_email: "E-mail",
+        footer_note: "Todos os direitos reservados"
       },
       en: {
         nav_apps: "Apps",
-        nav_about: "About",
         nav_contact: "Contact",
-        hero_badge: "Native Android App Studio",
-        hero_title: "Software built to solve real everyday problems.",
-        hero_subtitle: "Olchan tech designs and builds fast, focused, and reliable Android applications for professionals and demanding users.",
-        hero_cta_primary: "Explore apps",
-        hero_cta_secondary: "Our philosophy",
-        apps_label: "Portfolio",
-        apps_title: "Featured applications",
-        app1_status: "Android • HVAC & Refrigeration",
-        app1_desc: "Complete field tool for HVAC and refrigeration technicians to manage service calls, technical reports, PMOC compliance, quotes, and equipment history right from their phone.",
-        app1_feat1: "Structured residential, commercial, and PMOC technical reports",
-        app1_feat2: "Professional quotes with photo evidence and digital client signature",
-        app1_feat3: "Equipment tracking by TAG, BTU rating, and maintenance reminders",
-        app1_feat4: "Fast workflow built for demanding field operations",
-        app1_cta: "Coming soon on Google Play",
-        mock_label1: "Equipment • TAG-04",
-        mock_label2: "Documentation",
-        mock_val2: "Technical Report & Quote",
-        mock_label3: "Next Maintenance",
-        mock_val3: "Preventive Scheduled",
-        about_label: "Olchan tech",
-        about_title: "How we build our products",
-        pillar1_title: "Practical Utility",
-        pillar1_desc: "Every app starts from a real-world need, stripping away unnecessary steps to deliver immediate value.",
-        pillar2_title: "Native Engineering",
-        pillar2_desc: "Built specifically for the modern Android ecosystem, prioritizing responsiveness, stability, and efficiency.",
-        pillar3_title: "Noise-Free Design",
-        pillar3_desc: "Clean, high-contrast, straightforward interfaces engineered for heavy daily use without visual clutter.",
-        footer_rights: "All rights reserved."
+        hero_badge: "Android Apps • Olchan Tech",
+        hero_title: "Android apps built to solve real problems.",
+        hero_desc: "We build practical, straightforward tools for everyday professional work, starting with App.Refrigerista.",
+        cta_apps: "View apps",
+        cta_contact: "Get in touch",
+        card_label: "Official Identity",
+        card_sub: "Practical and focused Android tools",
+        apps_title: "Apps",
+        apps_sub: "Tools designed to simplify hands-on daily work.",
+        app_tag: "Refrigeration & HVAC",
+        app_desc: "Android app built for refrigeration technicians and professionals to organize jobs, details, and daily service work.",
+        app_btn: "Coming soon on Google Play",
+        contact_title: "Official channels",
+        contact_sub: "Reach Olchan Tech or follow updates on Instagram.",
+        label_phone: "Phone / WhatsApp",
+        label_email: "Email",
+        footer_note: "All rights reserved"
       }
     };
 
     const buttons = document.querySelectorAll(".lang-btn");
+    const i18nNodes = document.querySelectorAll("[data-i18n]");
 
     function setLanguage(lang) {
-      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (translations[lang] && translations[lang][key]) {
-          el.textContent = translations[lang][key];
+      const dict = translations[lang] || translations.pt;
+      document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+      document.title = "Olchan Tech";
+
+      i18nNodes.forEach((node) => {
+        const key = node.getAttribute("data-i18n");
+        if (dict[key]) {
+          node.textContent = dict[key];
         }
       });
 
       buttons.forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        btn.classList.toggle("active", btn.dataset.lang === lang);
       });
     }
 
     buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setLanguage(btn.getAttribute("data-lang"));
-      });
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
     });
   </script>
 </body>
