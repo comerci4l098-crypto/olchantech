@@ -141,25 +141,19 @@
       margin-bottom: 20px;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 0.75fr;
-      gap: 28px;
-      align-items: center;
-    }
-
     h1 {
       font-size: clamp(2rem, 4.2vw, 3rem);
       line-height: 1.12;
       letter-spacing: -0.025em;
       margin-bottom: 16px;
       color: var(--white);
+      max-width: 720px;
     }
 
     .hero p {
       color: var(--muted);
       font-size: 1.02rem;
-      max-width: 560px;
+      max-width: 580px;
       margin-bottom: 26px;
     }
 
@@ -199,32 +193,6 @@
     .btn-secondary:hover {
       background: var(--surface-2);
       border-color: var(--muted);
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .hero-card img {
-      width: 112px;
-      height: 112px;
-      object-fit: contain;
-      border-radius: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .hero-card span {
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
     /* Sections */
@@ -340,10 +308,6 @@
     }
 
     @media (max-width: 760px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
       .app-card {
         grid-template-columns: 1fr;
         align-items: start;
@@ -383,23 +347,15 @@
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge" data-i18n="hero_badge">Aplicativos Android • Olchan Tech</span>
-          <h1 data-i18n="hero_title">Aplicativos Android feitos para resolver problemas reais.</h1>
-          <p data-i18n="hero_desc">
-            Desenvolvemos soluções práticas e diretas ao ponto para o dia a dia profissional.
-          </p>
-          <div class="actions">
-            <a href="#apps" class="btn btn-primary" data-i18n="cta_apps">Ver aplicativos</a>
-            <a href="#contato" class="btn btn-secondary" data-i18n="cta_contact">Falar conosco</a>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <img src="ot-logo.png" alt="Olchan Tech" />
-          <strong>Olchan Tech</strong>
-          <span data-i18n="card_sub">Soluções Android práticas e objetivas</span>
+      <div class="container">
+        <span class="badge" data-i18n="hero_badge">Aplicativos Android • Olchan Tech</span>
+        <h1 data-i18n="hero_title">Aplicativos Android feitos para resolver problemas reais.</h1>
+        <p data-i18n="hero_desc">
+          Desenvolvemos soluções práticas e diretas ao ponto para o dia a dia profissional.
+        </p>
+        <div class="actions">
+          <a href="#apps" class="btn btn-primary" data-i18n="cta_apps">Ver aplicativos</a>
+          <a href="#contato" class="btn btn-secondary" data-i18n="cta_contact">Falar conosco</a>
         </div>
       </div>
     </section>
@@ -412,7 +368,7 @@
         </div>
 
         <div class="app-card">
-          <img src="ot-logo.png" alt="Olchan Tech" class="app-icon" />
+          <img src="refrigerista-icon.png" alt="App.Refrigerista" class="app-icon" />
 
           <div>
             <div class="app-meta">
@@ -425,7 +381,7 @@
           </div>
 
           <div>
-            <!-- Quando o link oficial da Google Play sair, substitua "#" pela URL da loja -->
+            <!-- Quando o link oficial da Google Play sair, substitua "#contato" pela URL da loja -->
             <a href="#contato" class="btn btn-secondary" data-i18n="app_btn">Em breve na Google Play</a>
           </div>
         </div>
@@ -482,7 +438,6 @@
         hero_desc: "Desenvolvemos soluções práticas e diretas ao ponto para o dia a dia profissional.",
         cta_apps: "Ver aplicativos",
         cta_contact: "Falar conosco",
-        card_sub: "Soluções Android práticas e objetivas",
         apps_title: "Aplicativos",
         apps_sub: "Ferramentas pensadas para facilitar a rotina de quem trabalha na prática.",
         app_tag: "Refrigeração e Climatização",
@@ -502,7 +457,6 @@
         hero_desc: "We build practical, straightforward tools for everyday professional work.",
         cta_apps: "View apps",
         cta_contact: "Get in touch",
-        card_sub: "Practical and focused Android tools",
         apps_title: "Apps",
         apps_sub: "Tools designed to simplify hands-on daily work.",
         app_tag: "Refrigeration & HVAC",
